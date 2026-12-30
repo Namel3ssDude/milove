@@ -46,6 +46,10 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;box-
 .seal{box-shadow:0 4px 8px #000a,inset 0 0 0 5px #7a0f30,inset 2px 3px 8px 5px #0007;text-shadow:0 -1px 1px #000a}
 .letter{line-height:1.75;border-radius:2px}
 .letter p:first-of-type::first-letter{float:left;font:700 3.6rem/.9 'Grenze Gotisch',serif;color:var(--blood);padding-right:8px}
+h1{font-size:clamp(2.2rem,min(11vw,13vh),6.5rem)}
+.env{width:min(84vw,420px,62vh);flex-shrink:0}
+@media(max-height:520px){.env{margin:40px 0 14px}.bottom{bottom:3%}.bottom p{display:none}}
+@media(max-width:380px){body{font-size:16px}#sheet{padding:16px 8px}}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -164,9 +168,9 @@ try{
 
 function size(){
  const w=innerWidth,h=innerHeight;ec.width=w;ec.height=h;
- if(R){R.setSize(w,h);cam.aspect=w/h;const d=Math.max(10,7.6/cam.aspect);cam.position.set(0,d*.32,d);cam.lookAt(0,0,0);cam.updateProjectionMatrix()}
+ if(R){R.setSize(w,h);cam.aspect=w/h;const title=document.querySelector('h1'),top=title.offsetTop+title.offsetHeight,bot=document.querySelector('.bottom').offsetTop;const d=Math.max(7.4*h/Math.max(bot-top,h*.3),8.6/cam.aspect);cam.position.set(0,d*.32,d);cam.lookAt(0,0,0);cam.setViewOffset(w,h,0,h/2-(top+bot)/2,w,h)}
 }
-addEventListener('resize',size);size();
+addEventListener('resize',size);size();if(document.fonts)document.fonts.ready.then(size);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 (function loop(t=0){
  requestAnimationFrame(loop);
