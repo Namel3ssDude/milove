@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>A midnight birthday</title>
 <meta name="claude:search" content="An animated gothic birthday greeting with a 3D cake. Blow out the candles, then open a wax-sealed envelope to slide out a letter. Dark alt style with drifting embers.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--night:#0d0712;--plum:#2a1233;--blood:#8d1237;--bone:#e9e0d6;--lilac:#b9a3d0;--ink:#24121f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -50,6 +50,10 @@ h1{font-size:clamp(2.2rem,min(11vw,13vh),6.5rem)}
 .env{width:min(84vw,420px,62vh);flex-shrink:0}
 @media(max-height:520px){.env{margin:40px 0 14px}.bottom{bottom:3%}.bottom p{display:none}}
 @media(max-width:380px){body{font-size:16px}#sheet{padding:16px 8px}}
+html,body{width:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0}
+canvas{position:fixed;width:100%!important;height:100%!important;touch-action:none}
+#sheet{overflow-x:hidden}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
@@ -167,8 +171,8 @@ try{
 }catch(e){R=null;$('hint').textContent='Make a wish first.'}
 
 function size(){
- const w=innerWidth,h=innerHeight;ec.width=w;ec.height=h;
- if(R){R.setSize(w,h);cam.aspect=w/h;const title=document.querySelector('h1'),top=title.offsetTop+title.offsetHeight,bot=document.querySelector('.bottom').offsetTop;const d=Math.max(7.4*h/Math.max(bot-top,h*.3),8.6/cam.aspect);cam.position.set(0,d*.32,d);cam.lookAt(0,0,0);cam.setViewOffset(w,h,0,h/2-(top+bot)/2,w,h)}
+ const w=ec.clientWidth,h=ec.clientHeight;ec.width=w;ec.height=h;
+ if(R){R.setSize(w,h,false);cam.aspect=w/h;const title=document.querySelector('h1'),top=title.offsetTop+title.offsetHeight,bot=document.querySelector('.bottom').offsetTop;const d=Math.max(7.4*h/Math.max(bot-top,h*.3),8.6/cam.aspect);cam.position.set(0,d*.32,d);cam.lookAt(0,0,0);cam.setViewOffset(w,h,0,h/2-(top+bot)/2,w,h)}
 }
 addEventListener('resize',size);size();if(document.fonts)document.fonts.ready.then(size);
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
